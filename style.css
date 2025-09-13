@@ -1,0 +1,333 @@
+body{
+   align-items: center;
+   justify-content: center;
+   display: flex;
+   background: hsl(13, 31%, 94%);
+}
+.container{
+    display: flex;
+    width: 1800px;
+    padding: 3%;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+}
+.con1 h1{
+    font-size: 52px;
+    font-weight: bold;
+}
+.piccontainer{
+    display: grid;
+    width: 100%;
+    border: none;
+    grid-template-columns: 1fr 1fr 1fr;
+    position: relative;
+}
+.picbox{
+    width: 100%;
+    font-size: 22px;
+    position: relative;
+}
+.category{
+    margin-top: 35px;
+}
+.category,h3{
+    text-transform: capitalize;
+}
+.picbox h3{
+    margin: -10px 0px;
+}
+.picbox img{
+    width: 80%;
+    border-radius: 12px;
+    border: 3px solid transparent;
+}
+.fcounter{
+     display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    /* gap: 10px; */
+    border-radius: 32px;
+    border: none;
+    border: 1px solid hsla(0, 0%, 0%, 0.322);
+   position: absolute;
+   background: red;
+  top: 4;
+  margin-top: -50px;
+  color: white;
+    left: 50px;
+    cursor: pointer;
+    width: 200px;
+}
+.fcounters{
+    display:none;
+}
+.fcounter img{
+    width: 15px;
+}
+.picbox .addicon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 32px;
+    border: none;
+    border: 1px solid hsla(0, 3%, 6%, 0.377);
+   position: absolute;
+   background: white;
+  top: 4;
+  margin-top: -50px;
+    left: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    width: 200px;
+}
+.addicon img{
+    width: 30px;
+}
+.addicon p{
+    font-size: 20px;
+    font-weight: bold;
+}
+.picbox .price{
+    color: hsl(14, 86%, 42%);
+}
+
+.con2{
+    border: 2px solid black;
+    width: 40%;
+    padding: 14px;
+    margin-top: -60%;
+    border-radius: 12px;
+    background: white;
+    border: none;
+}
+.con2 h1{
+    font-size: 44px;
+    color: hsl(0, 88%, 43%);
+}
+.con2 .ord{
+    text-align: center;
+    font-size:24px;
+}
+#totalOrder{
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+}
+#totalPrice{
+    font-weight: bold;
+    font-size: 32px;
+}
+#itemsDisplayed{
+    /* border: 1px solid #ccc; */
+    padding: 10px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.cartItem{
+    padding: 2px 0;
+    display: flex;
+    flex-direction: column;
+    font-size: 24px;
+    text-transform: capitalize;
+    gap: 5px;
+}
+.cartItem > div > p:last-child{
+    border-bottom: none;
+    /* meaning no borderbottom for the last item */
+}
+.cartItem > p{
+    font-weight: bold;
+    flex-grow: 1;
+}
+.cartItem .div{
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    gap: 50px;
+    width: 100%;
+     border-bottom:1px solid hsl(26, 4%, 69%);
+}
+.cartItem .div > div{
+    font-size: 20px;
+    color:  hsl(0, 88%, 25%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.cartItem .cartImg{
+    border-radius: 50%;
+    width: 20px;
+     height: 20px;
+     padding: 2px;
+     border:1px solid rgb(143, 136, 136);
+     justify-content: center;
+}
+.cartItem .cartImg > img{
+     width: 15px;
+     height: 15px;
+}
+.cartItem .div > div > p:nth-child(1){
+    font-weight: bold;
+}
+.cartItem .div > div > p:nth-child(2){
+    color:#494747 ;
+}
+.cartItem .div > div > p:nth-child(3){
+    color:#494747 ;
+    font-weight: bold;
+}
+
+#delivery{
+    width: 100%;
+    background: hsl(13, 31%, 94%);
+    height: 44px;
+    padding: 12px auto;
+    align-items: center;
+    justify-content: center;
+    display: none;
+    gap: 10px;
+    margin: auto;
+}
+#confirmOrder,#newOrder{
+    width: 100%;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    margin: 30px auto;
+    color: white;
+    background: hsl(14, 86%, 42%);
+    border-radius: 24px;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+}
+/* it is .picbox.inpicBox img and ! .picbox .inPicBox =
+this wont work bcs in the js it is picBox.classList.add('inPicBox'); */
+.picbox.inPicBox img{
+    border: 3px solid red;
+}
+
+.confirmationOrder{
+    position: fixed;
+    display: flex;
+    align-items:center ;
+    justify-content: center;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:rgba(0,0,0,0.5);
+    /* using zindex it shld be sbv of everything else */
+    z-index: 1000;
+    display: none;
+}
+.confirmContent{
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    z-index: 1001;
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.confirmContent img{
+    width: 50px;
+    
+}
+.confirmContent h2{
+    font-size: 32px;
+    margin-bottom: -10px;
+}
+#confirmList{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 30px;
+    border-radius: 6px;
+    background: hsl(13, 31%, 94%);
+}
+.confirmOrderItem > div{
+        display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    border-bottom: 1px solid rgb(173, 165, 165);
+    padding: 10px;
+}
+.confirmItemImg{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 15px;
+}
+.confirmItemImg > img{
+    width: 50px;
+    height: 50px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+.confirmOrderItem .confirmItemDetails{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      flex-grow: .5;
+}
+.confirmItemDetails .confirmedQty{
+    display: flex;
+    align-items: start;
+    gap: 10px;
+    margin: 8px auto;
+    margin-left: 8px;
+}
+.confirmItemDetails .confirmedQty .p1{
+    color: red;
+}
+.totalconf .p2{
+  font-weight: bold;
+  font-size: 20px;
+}
+.confirmOrderItem > div > p:last-child{
+    border-bottom: none;
+    /* meaning no borderbottom for the last item */
+}
+.confirmItemDetails p{
+    margin: 0;
+    font-size: 16px;
+}
+.confirmItemDetails > p{
+    text-transform: capitalize;
+    color: #0c0101;
+    font-weight: bold;
+}
+.confirmItemDetails .confirmItemPrice{
+    color: #666;
+}
+#confirmPrice{
+    font-weight: bold;
+    color: #000000;
+    font-size: 30px;
+}
+#confirmTotal{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    border-radius: 0px 0px 6px 6px;
+    margin-top: -10px;
+    background: hsl(13, 31%, 94%);
+        padding: 0px 30px;
+}
+ #confirmTotal .ptot{
+    color: #9e9c9c;
+    font-size: 16px;
+ }
